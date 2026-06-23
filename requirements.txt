@@ -7,3 +7,5 @@ scikit-learn
 duckdb
 xgboost
 streamlit
+shap
+plotly

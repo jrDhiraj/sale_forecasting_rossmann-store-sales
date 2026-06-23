@@ -9,22 +9,20 @@ from sklearn.preprocessing import OneHotEncoder
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_squared_error, r2_score
 from sklearn.base import BaseEstimator, TransformerMixin
-
-
+from pipeline.FeatureEngineering import FeatureEngineering
 import xgboost as xgb
-
-from feauture_eng import feature_engineering as FeatureEngineering
 
 
 # --------------------
 # LOAD DATA
 # --------------------
+BASE_dir = Path.cwd().resolve().parent
+print(BASE_dir)
 
 BASE_DIR = BASE_dir
 
 csv_path = (
-    BASE_DIR
-    / "rossmann-store-sales"
+    BASE_DIR / "SALE_FORECASTING" / "rossmann-store-sales"
     / "new_df_to_train.csv"
 )
 
@@ -135,32 +133,32 @@ pipeline = Pipeline([
 # --------------------
 
 
-class FeatureEngineering(BaseEstimator, TransformerMixin):
+# class FeatureEngineering(BaseEstimator, TransformerMixin):
 
-    def fit(self, X, y=None):
-        return self
+#     def fit(self, X, y=None):
+#         return self
 
-    def transform(self, X):
+#     def transform(self, X):
 
-        X = X.copy()
+#         X = X.copy()
 
-        X["Promo_day_of_week"] = (
-            X["Promo"] * X["DayOfWeek"]
-        )
+#         X["Promo_day_of_week"] = (
+#             X["Promo"] * X["DayOfWeek"]
+#         )
 
-        X["Promo_Open"] = (
-            X["Promo"] * X["Open"]
-        )
+#         X["Promo_Open"] = (
+#             X["Promo"] * X["Open"]
+#         )
 
-        X["Weekend"] = (
-            X["DayOfWeek"].isin([6, 7])
-        ).astype(int)
+#         X["Weekend"] = (
+#             X["DayOfWeek"].isin([6, 7])
+#         ).astype(int)
 
-        X["Promo_Weekend"] = (
-            X["Promo"] * X["Weekend"]
-        )
+#         X["Promo_Weekend"] = (
+#             X["Promo"] * X["Weekend"]
+#         )
 
-        return X
+#         return X
 
 pipeline = Pipeline([
     ("feature_engineering", FeatureEngineering()),
@@ -204,7 +202,7 @@ print(f"R2  : {r2:.4f}")
 
 joblib.dump(
     pipeline,
-    "rossmann_pipeline.pkl"
+    "rossmann_pipeline.pkl",
 )
 
 print(
