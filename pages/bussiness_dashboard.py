@@ -1,5 +1,5 @@
 """
-Rossmann Store Sales — Business Intelligence Dashboard
+Store Sales — Business Intelligence Dashboard
 --------------------------------------------------------
 A Streamlit app for exploring store performance, customer traffic,
 and promotion effectiveness across the Rossmann store network.
